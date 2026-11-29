@@ -63,8 +63,8 @@ library
   default-language:    Haskell2010
   build-depends:       base >= 4.14 && < 5
                      , hledger-lib >= 1.50 && < 1.53
-                     , brick >= 2.1 && <3
-                     , vty >= 6.1 && < 6.6
+                     , brick >= 3.0 && <4
+                     , vty >= 6.1 && < 6.7
                      , text
                      , microlens
                      , microlens-th
@@ -73,7 +73,7 @@ library
                      , transformers >= 0.3
                      , time >= 1.5
                      , vector
-                     , megaparsec >= 7.0 && <9.8
+                     , megaparsec >= 7.0 && <9.9
                      , containers
                      , optparse-applicative
                      , directory
@@ -90,8 +90,8 @@ executable hledger-iadd
   build-depends:       base >= 4.14 && < 5
                      , hledger-iadd
                      , hledger-lib >= 1.50 && <1.53
-                     , brick >= 2.1 && <3
-                     , vty >= 6.1 && < 6.6
+                     , brick >= 3.0 && <4
+                     , vty >= 6.1 && < 6.7
                      , text
                      , microlens
                      , microlens-th
@@ -106,7 +106,7 @@ executable hledger-iadd
                      , filepath
                      , unordered-containers
                      , free >= 4.12.4
-                     , megaparsec >= 7.0 && <9.8
+                     , megaparsec >= 7.0 && <9.9
   ghc-options:         -threaded -Wall -fdefer-typed-holes -fno-warn-name-shadowing
 
 test-suite spec
@@ -129,7 +129,7 @@ test-suite spec
                     , QuickCheck
                     , quickcheck-instances
                     , free >= 4.12.4
-                    , megaparsec >= 7.0 && <9.8
+                    , megaparsec >= 7.0 && <9.9
                     , text-zipper >= 0.10
   build-tool-depends: hspec-discover:hspec-discover ==2.*
   ghc-options:        -threaded -Wall -fdefer-typed-holes -fno-warn-name-shadowing
