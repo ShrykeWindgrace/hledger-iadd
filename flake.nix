@@ -17,9 +17,15 @@
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
+        inherit (pkgs.haskell.lib.compose) dontCheck justStaticExecutables;
 
         haskellPackages = pkgs.haskellPackages.extend (final: prev: {
           hledger-lib = pkgs.haskell.lib.doJailbreak prev.hledger-lib;
+          brick = dontCheck (final.callHackageDirect {
+      pkg = "brick";
+      ver = "3.0";
+      sha256 = "sha256-33hSBJyoOt1OGGte7JStzyie7FsTN1eaClrvpuPHLc4=";
+    } { });
           #hledger-lib = pkgs.haskell.lib.doJailbreak prev.hledger-lib_1_43_2;
         });
 
